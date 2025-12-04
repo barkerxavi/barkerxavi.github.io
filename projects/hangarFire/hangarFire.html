@@ -28,6 +28,9 @@
         <div class="sidebarTextBox">
             <p ><a class="sidebarLink" href="#LargeScalePyro">Large Scale Pyro Simulations</a></p>
         </div>
+        <div class="sidebarTextBox">
+            <p><a class="sidebarLink" href="#RenderThePyro">Render Pyro Simulations</a> </p>
+        </div>
     </div>
 
     <div>
@@ -67,6 +70,16 @@
         <p>The first is to make sure you have a page file. On windows this is a space reserved for putting data that can&apos;t fit in ram. You most likely have one already setup however you can change the size and number of them. For instance if you have a C: drive and other SSDs then it could be help having large page files on several of them. These however are quite taxing on the SSDs and could shorten their life, this does not work on HDDs as they are too slow and more prone to failure. This will allow your computer to overflow on ram more than previously, but it will be much slower than reading directly from RAM so it is not recommended if you can avoid it.</p>
         <p>The other method I used a lot is Frustrum Culling, Frustrum Culling removes objects or in this case voxels outside the camera can it can be used to reduce the computation especially in OpenCL calculations. Its quite easy to setup using a VDB clip node and referencing the camera in the Camera field (its also good to add some padding so the camera doesn&apos;t see any of the clipping)</p>
     </div>
+    <div class="center">
+        <h1 id="RenderThePyro">Render the pyro</h1>
+        <p>Rendering volumetrics can often be slow due to the high volume bounces needed for realistic lighting. This can then be compounded if the pyro is the main light source of the scene, causing the scene to be noisy and reflecting the noise back on the volume. </p>
+        <p>It is also important to keep in mind the volume size. When rendering volumes which are quite large, it's important to bear in mind what render engine you are using. Arnold Karma and Mantra are excellent choices as they are (mostly) full-featured, cycles is quite good, but it's more memory hungry than the others. However, generally the more inefficient in memory the faster the render, hence cycles is incredibly fast.</p>
+        <p>Lighting your scene with pyro might sometimes be a necessity, so let's go over the methods that can be used:</p>
+        <p>Brute force</p>
+        <p>This is exactly what it sounds like; turning up the samples to the point where the noise cannot be seen anymore. It's incredibly inefficient and will drive up render times like crazy. I wouldn’t recommend this unless the other techniques are not working at all.</p>
+        <p>Image planes</p>
+        <p>This involvefs rendering out just the original pyro, then playing that as an image sequence on a light. This one is quick once the initial volume is rendered, as any rays that would have been indirect are now direct samples. However, this only really works when the fire is far away; when close, it looks incorrect due to the light falloff not matching.</p>
+      </div>
   </main>  
 </body>
 </html>

@@ -79,6 +79,9 @@
         <p>This is exactly what it sounds like; turning up the samples to the point where the noise cannot be seen anymore. It's incredibly inefficient and will drive up render times like crazy. I wouldn’t recommend this unless the other techniques are not working at all.</p>
         <p>Image planes</p>
         <p>This involvefs rendering out just the original pyro, then playing that as an image sequence on a light. This one is quick once the initial volume is rendered, as any rays that would have been indirect are now direct samples. However, this only really works when the fire is far away; when close, it looks incorrect due to the light falloff not matching.</p>
+        <p>Sphere/point lights</p>
+        <p>A tip for rendering scenes lit by volumes is to replace the emissive volume with emissive spheres. I think this is due to the spheres having a surface emission shader, which is faster to sample than the volume counterpart. For diffuse or low detail situations, this still provides the changes in brightness and colour of the fire, but I would still use the original volume for any specular passes.</p>
+      
       </div>
   </main>  
 </body>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }}{{ if not .IsHome }} | {{ end }} Xavier Barker</title>
+  <script>
+    try {
+      if (localStorage.getItem('xav-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ "style.css" | relURL }}">
+  <script defer src="{{ "site.js" | relURL }}"></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+  <a class="brand" href="{{ site.Home.RelPermalink }}">Xav VFX</a>
+  <nav aria-label="Primary">
+    <a href="{{ site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>Home</a>
+    {{ range site.Menus.main }}<a href="{{ .URL }}" {{ if $.IsMenuCurrent "main" . }}aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+  </nav>
+  <button id="theme" type="button" role="switch" aria-label="Dark mode" aria-checked="true" hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+      <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+    </svg>
+  </button>
+</div></header>
+<main>{{ block "main" . }}{{ end }}</main>
+<footer class="wrap bar"><small>© {{ now.Year }} Xavier Barker</small><a href="{{ (site.GetPage "/email").Params.destination }}">Get in touch →</a></footer>
+</body>
+</html>

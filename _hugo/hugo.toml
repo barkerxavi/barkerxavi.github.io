@@ -1,0 +1,4 @@
+baseURL = "https://xavvfx.com/"
+title = "Xav VFX"
+disableKinds = ["taxonomy", "term", "rss"]
+disablePathToLower = true

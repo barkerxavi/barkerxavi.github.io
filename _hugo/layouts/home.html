@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="wrap home">
+  <section class="intro">
+    <h1>Xavier Barker</h1>
+    <p>{{ .Params.role }} · {{ .Params.subtitle }}</p>
+  </section>
+  <section>
+    <div class="heading"><h2>Selected work</h2><a href="{{ (site.GetPage "/projects").RelPermalink }}">View projects →</a></div>
+    {{ partial "cards.html" "selected" }}
+  </section>
+  {{ partial "notes.html" . }}
+</div>
+{{ end }}

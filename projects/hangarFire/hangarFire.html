@@ -1,88 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hangar Fire</title>
-  <link rel="stylesheet" href="../../style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hangar Fire |  Xavier Barker</title>
+  <script>
+    try {
+      if (localStorage.getItem('xav-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/site.js"></script>
 </head>
-<body>
-
-  <header>
-    <h1>Hangar Fire</h1>
-    <p>A project that took too long</p>
-  </header>
-  <nav>
-    <a href="../../index.html">Home</a>
-    <a href="../../showreels.html">Showreels</a>
-    <a href="../../projects.html">Projects</a>
-    <a href="../../blog.html">Blog</a>
-    <a href="../../contact.html">Contact</a>
+<body id="top">
+<header><div class="wrap bar">
+  <a class="brand" href="/">Xav VFX</a>
+  <nav aria-label="Primary">
+    <a href="/" >Home</a>
+    <a href="/showreels.html" >Showreels</a><a href="/projects.html" >Projects</a><a href="/blog.html" >FX Notes</a><a href="/contact.html" >Contact</a>
   </nav>
-  <div class="main">
-    <div class="sidebar">
-        <p>Page Contents</p>
-        <div class="sidebarTextBox">
-            <p ><a class="sidebarLink" href="#CustomVectorFields">Custom Vector Fields In Houdini</a></p>
-        </div>
-        <div class="sidebarTextBox">
-            <p ><a class="sidebarLink" href="#LargeScalePyro">Large Scale Pyro Simulations</a></p>
-        </div>
-        <div class="sidebarTextBox">
-            <p><a class="sidebarLink" href="#RenderThePyro">Render Pyro Simulations</a> </p>
-        </div>
+  <button id="theme" type="button" role="switch" aria-label="Dark mode" aria-checked="true" hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+      <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+    </svg>
+  </button>
+</div></header>
+<main>
+<div class="wrap inner">
+  <a class="label" href="/projects.html">← Projects</a>
+  <h1>Hangar Fire</h1>
+  <p>Custom vector fields, large-scale pyro and volume rendering in Houdini.</p>
+  
+  
+    <iframe title="Hangar Fire" src="https://www.youtube.com/embed/oaJdhHqp2Lw?autoplay=1&amp;mute=1&amp;loop=1" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+  
+  
+    <div class="reader">
+    <aside><small>On this page</small><nav id="TableOfContents">
+  <ul>
+    <li><a href="#CustomVectorFields">Custom Vector Fields in Houdini</a></li>
+    <li><a href="#LargeScalePyro">Large Scale Pyro Simulations</a></li>
+    <li><a href="#RenderThePyro">Rendering fire and smoke</a>
+      <ul>
+        <li><a href="#brute-force">Brute force</a></li>
+        <li><a href="#image-planes">Image planes</a></li>
+        <li><a href="#spherepoint-lights">Sphere/point lights</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav><a class="back" href="#top">↑ Back to top</a></aside>
+    <article><h2 id="CustomVectorFields">Custom Vector Fields in Houdini</h2>
+<p>To start its best to find some reference as its difficult to predict how a volume might move. Once you have a good video or at least an image, figure out how the volume is moving and what is causing it (is there a fire causing an updraft or high windshear for example) For me I found a video of a large oil fire that was twisting and skewed off to one side due to the wind. Below you can see how I created velocity volumes to mimic the twisting motion:</p>
+<p><a href="initalSwirlVectorCreation.gif"><img src="initalSwirlVectorCreation.gif" alt="SwirlVectorCreation"></a></p>
+<p>At first I took inspiration from an impeller and used it to create a similar shape around the center of where I wanted my fire, then I converted it to points using the tangent as a velocity vector. I moved these points in a random direction just a bit and then used a point replicate to fill out the area a bit. The gif below just shows the same operations more or less but with the velocity vectors displayed.</p>
+<p><a href="initalSwirlVelocityCreation.gif"><img src="initalSwirlVelocityCreation.gif" alt="SwirlVelocityCreation"></a></p>
+<p>I then did a similar thing to create the wind getting stronger the higher up the volume goes.</p>
+<p><a href="initalWindVectorCreation.gif"><img src="initalWindVectorCreation.gif" alt="WindVectorCreation"></a></p>
+<p>At the end of these methods you can scatter points in the bounding box of the previous points, transferring the velocity from the nearest point, this is now ready to rasterize into a volume and feed into a solver.</p>
+<h2 id="LargeScalePyro">Large Scale Pyro Simulations</h2>
+<p>Large scale simulations in Houdini are pretty simple with a few things that really help to make things run smoothly.</p>
+<p>The most pressing issue is usually either do I have enough ram/vram or that the sim takes too long. The best way to mitigate having too little ram is to make the simulation less detailed, often motion blur, compositing and any number of other factors can make up for smaller simulation.</p>
+<p>If it has to be that resolution and size, there are other methods but these will make the sim time longer or have other issues.</p>
+<p>The first is to make sure you have a page file. On windows this is a space reserved for putting data that can&rsquo;t fit in ram. You most likely have one already setup however you can change the size and number of them. For instance if you have a C: drive and other SSDs then it could be help having large page files on several of them. These however are quite taxing on the SSDs and could shorten their life, this does not work on HDDs as they are too slow and more prone to failure. This will allow your computer to overflow on ram more than previously, but it will be much slower than reading directly from RAM so it is not recommended if you can avoid it.</p>
+<p>The other method I used a lot is Frustum Culling, Frustum Culling removes objects or in this case voxels outside the camera can it can be used to reduce the computation especially in OpenCL calculations. Its quite easy to setup using a VDB clip node and referencing the camera in the Camera field (its also good to add some padding so the camera doesn&rsquo;t see any of the clipping)</p>
+<h2 id="RenderThePyro">Rendering fire and smoke</h2>
+<p>Rendering volumetrics can often be slow due to the high volume bounces needed for realistic lighting. This can then be compounded if the pyro is the main light source of the scene, causing the scene to be noisy and reflecting the noise back on the volume.</p>
+<p>It is also important to keep in mind the volume size. When rendering volumes which are quite large, it&rsquo;s important to bear in mind what render engine you are using. Arnold Karma and Mantra are excellent choices as they are (mostly) full-featured, cycles is quite good, but it&rsquo;s more memory hungry than the others. However, generally the more inefficient in memory the faster the render, hence cycles is incredibly fast.</p>
+<p>Lighting your scene with pyro might sometimes be a necessity, so let&rsquo;s go over the methods that can be used:</p>
+<h3 id="brute-force">Brute force</h3>
+<p>This is exactly what it sounds like; turning up the samples to the point where the noise cannot be seen anymore. It&rsquo;s incredibly inefficient and will drive up render times like crazy. I wouldn’t recommend this unless the other techniques are not working at all.</p>
+<h3 id="image-planes">Image planes</h3>
+<p>This involves rendering out just the original pyro, then playing that as an image sequence on a light. This one is quick once the initial volume is rendered, as any rays that would have been indirect are now direct samples. However, this only really works when the fire is far away; when close, it looks incorrect due to the light falloff not matching.</p>
+<h3 id="spherepoint-lights">Sphere/point lights</h3>
+<p>A tip for rendering scenes lit by volumes is to replace the emissive volume with emissive spheres. I think this is due to the spheres having a surface emission shader, which is faster to sample than the volume counterpart. For diffuse or low detail situations, this still provides the changes in brightness and colour of the fire, but I would still use the original volume for any specular passes.</p>
+<a class="button" href="/blog.html">Browse FX notes ↗</a></article>
     </div>
-
-    <div>
-        <div class="videoWrapper">
-    <div class="videoContainer">
-        <iframe 
-            title="vimeo-player" 
-            src="https://www.youtube.com/embed/oaJdhHqp2Lw?autoplay=1&mute=1&loop=1" 
-            frameborder="0" 
-            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"   
-            allowfullscreen
-        ></iframe>
-    </div>
-
-    </div>
-
-
-
-    <div class="center">
-        <h1 id="CustomVectorFields"><span>Custom Vector Fields in Houdini</span></h1>
-        <p>To start its best to find some reference as its difficult to predict how a volume might move. Once you have a good video or at least an image, figure out how the volume is moving and what is causing it (is there a fire causing an updraft or high windshear for example) For me I found a video of a large oil fire that was twisting and skewed off to one side due to the wind. Below you can see how I created velocity volumes to mimic the twisting motion:</p>
-        <p><a href="initalSwirlVectorCreation.gif"><img src="initalSwirlVectorCreation.gif" class="card"></a></p>
-        <p>At first I took inspiration from an impeller and used it to create a similar shape around the center of where I wanted my fire, then I converted it to points using the tangent as a velocity vector. I moved these points in a random direction just a bit and then used a point replicate to fill out the area a bit. The gif below just shows the same operations more or less but with the velocity vectors displayed.</p>
-        <p><a href="initalSwirlVelocityCreation.gif"><img src="initalSwirlVelocityCreation.gif" class="card"></a></p>
-        <p>I then did a similar thing to create the wind getting stronger the higher up the volume goes.</p>
-        <p><a href="initalWindVectorCreation.gif"><img src="initalWindVectorCreation.gif" class="card"></a></p>
-        <p>At the end of these methods you can scatter points in the bounding box of the previous points, transferring the velocity from the nearest point, this is now ready to rasterize into a volume and feed into a solver.</p>
-        <p><br></p>
-        <p><br></p>
-        <p><br></p>
-    </div>
-    <div class="center">
-        <h1 id="LargeScalePyro">Large Scale Pyro Simulations</h1>
-        <p>Large scale simulations in Houdini are pretty simple with a few things that really help to make things run smoothly.</p>
-        <p>The most pressing issue is usually either do I have enough ram/vram or that the sim takes too long. The best way to mitigate having too little ram is to make the simulation less detailed, often motion blur, compositing and any number of other factors can make up for smaller simulation.&nbsp;</p>
-        <p>If it has to be that resolution and size, there are other methods but these will make the sim time longer or have other issues.</p>
-        <p>The first is to make sure you have a page file. On windows this is a space reserved for putting data that can&apos;t fit in ram. You most likely have one already setup however you can change the size and number of them. For instance if you have a C: drive and other SSDs then it could be help having large page files on several of them. These however are quite taxing on the SSDs and could shorten their life, this does not work on HDDs as they are too slow and more prone to failure. This will allow your computer to overflow on ram more than previously, but it will be much slower than reading directly from RAM so it is not recommended if you can avoid it.</p>
-        <p>The other method I used a lot is Frustrum Culling, Frustrum Culling removes objects or in this case voxels outside the camera can it can be used to reduce the computation especially in OpenCL calculations. Its quite easy to setup using a VDB clip node and referencing the camera in the Camera field (its also good to add some padding so the camera doesn&apos;t see any of the clipping)</p>
-    </div>
-    <div class="center">
-        <h1 id="RenderThePyro">Render the pyro</h1>
-        <p>Rendering volumetrics can often be slow due to the high volume bounces needed for realistic lighting. This can then be compounded if the pyro is the main light source of the scene, causing the scene to be noisy and reflecting the noise back on the volume. </p>
-        <p>It is also important to keep in mind the volume size. When rendering volumes which are quite large, it's important to bear in mind what render engine you are using. Arnold Karma and Mantra are excellent choices as they are (mostly) full-featured, cycles is quite good, but it's more memory hungry than the others. However, generally the more inefficient in memory the faster the render, hence cycles is incredibly fast.</p>
-        <p>Lighting your scene with pyro might sometimes be a necessity, so let's go over the methods that can be used:</p>
-        <p>Brute force</p>
-        <p>This is exactly what it sounds like; turning up the samples to the point where the noise cannot be seen anymore. It's incredibly inefficient and will drive up render times like crazy. I wouldn’t recommend this unless the other techniques are not working at all.</p>
-        <p>Image planes</p>
-        <p>This involvefs rendering out just the original pyro, then playing that as an image sequence on a light. This one is quick once the initial volume is rendered, as any rays that would have been indirect are now direct samples. However, this only really works when the fire is far away; when close, it looks incorrect due to the light falloff not matching.</p>
-        <p>Sphere/point lights</p>
-        <p>A tip for rendering scenes lit by volumes is to replace the emissive volume with emissive spheres. I think this is due to the spheres having a surface emission shader, which is faster to sample than the volume counterpart. For diffuse or low detail situations, this still provides the changes in brightness and colour of the fire, but I would still use the original volume for any specular passes.</p>
-      
-      </div>
-  </main>  
+  
+  
+</div>
+</main>
+<footer class="wrap bar"><small>© 2026 Xavier Barker</small><a href="mailto:barkerxavi@gmail.com">Get in touch →</a></footer>
 </body>
 </html>

@@ -1,0 +1,24 @@
+{{ define "main" }}
+<div class="wrap inner">
+  {{ if .Params.chapters }}<a class="label" href="{{ (site.GetPage "/projects").RelPermalink }}">← Projects</a>{{ end }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
+  {{ range .Params.groups }}
+    {{ if eq . "notes" }}{{ partial "notes.html" $ }}{{ else }}{{ partial "cards.html" . }}{{ end }}
+  {{ end }}
+  {{ with .Params.video }}
+    <iframe title="{{ $.Title }}" src="{{ . }}" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
+  {{ end }}
+  {{ if .Params.toc }}
+    <div class="reader">
+    <aside><small>On this page</small>{{ .TableOfContents }}<a class="back" href="#top">↑ Back to top</a></aside>
+    <article>{{ .Content }}<a class="button" href="{{ (site.GetPage "/blog").RelPermalink }}">Browse FX notes ↗</a></article>
+    </div>
+  {{ else }}
+    {{ with .Content }}<article>{{ . }}</article>{{ end }}
+  {{ end }}
+  {{ if and (not .Content) (not .Params.groups) (not .Params.video) }}
+    <p>Article coming soon.</p><a class="button" href="{{ (site.GetPage "/blog").RelPermalink }}">← Browse FX notes</a>
+  {{ end }}
+</div>
+{{ end }}

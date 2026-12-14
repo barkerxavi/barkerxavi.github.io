@@ -1,0 +1,13 @@
+<div class="grid {{ . }}">
+  {{ $groups := cond (eq . "selected") (slice "reels" "featured") (slice .) }}
+  {{ range (where site.RegularPages "Params.collections" "intersect" $groups).ByWeight }}
+    <a class="tile" href="{{ .Params.destination | default .RelPermalink }}">
+      {{ if not .Params.destination }}
+        <div class="poster">
+          {{ if eq .Title "USD Tips" }}<strong>USD</strong>{{ else }}<img src="{{ .Params.image | relURL }}" alt="">{{ end }}
+        </div>
+      {{ end }}
+      <div class="caption">{{ .Title }} <span>{{ if .Params.destination }}↗{{ else if .Params.chapters }}Breakdown{{ else }}Watch →{{ end }}</span></div>
+    </a>
+  {{ end }}
+</div>

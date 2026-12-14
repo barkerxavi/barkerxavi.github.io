@@ -1,63 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Landing Page</title>
-  <link rel="stylesheet" href="style.css">
+	<meta name="generator" content="Hugo 0.164.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xav VFX Xavier Barker</title>
+  <script>
+    try {
+      if (localStorage.getItem('xav-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/site.js"></script>
 </head>
-<body>
-
-  <header>
-    <h1>Xav VFX</h1>
-    <p>I'm Xavier Barker a junior VFX artist looking for my next role</p>
-  </header>
-
-  <nav>
-    <a href="#">Home</a>
-    <a href="showreels.html">Showreels</a>
-    <a href="projects.html">Projects</a>
-    <a href="blog.html">Blog</a>
-    <a href="contact.html">Contact</a>
+<body id="top">
+<header><div class="wrap bar">
+  <a class="brand" href="/">Xav VFX</a>
+  <nav aria-label="Primary">
+    <a href="/" aria-current="page">Home</a>
+    <a href="/showreels.html" >Showreels</a><a href="/projects.html" >Projects</a><a href="/blog.html" >FX Notes</a><a href="/contact.html" >Contact</a>
   </nav>
-
-
-
-  <div class="showreelSection">
-    <section class="showreels">
-      <h2>Showreels</h2>
-        <div class="grid_x2">
-          <div class="card_x2">
-            <a href="showreelPages/FX/index.html" class="cardLink">
-              <img src="showreelPages/FX/Logo.png" alt="FX Showreel">
-              <h3>USD Tips</h3>
-            </a>
-          </div>
-          <div class="card_x2">
-            <a href="showreelPages/generalist/index.html" class="cardLink">
-              <img src="showreelPages/generalist/Logo.png" alt="Generalist Showreel">
-              <h3>USD Tips</h3>
-            </a>
-          </div>
-        </div>
-    </section>
-  </div>
-
+  <button id="theme" type="button" role="switch" aria-label="Dark mode" aria-checked="true" hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+      <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+    </svg>
+  </button>
+</div></header>
+<main>
+<div class="wrap home">
+  <section class="intro">
+    <h1>Xavier Barker</h1>
+    <p>Junior VFX artist · I work with fire and smoke simulations in Houdini. Open to new roles.</p>
+  </section>
+  <section>
+    <div class="heading"><h2>Selected work</h2><a href="/projects.html">View projects →</a></div>
+    <div class="grid selected">
   
-
-  <div class="postsSection">
-    <section class="recent-links">
-      <h2>Recent Posts</h2>
-        <div class="grid">
-            <div class="card">
-                <a href="projects/hangarFire/hangarFire.html" class="cardLink">
-                    <img src="projects/hangarFire/logo.png" alt="Hangar Fire Frame">
-                    <h3>Hangar Fire</h3>
-                </a>
-            </div>
+  
+    <a class="tile" href="/showreelPages/FX/">
+      
+        <div class="poster">
+          <img src="/showreelPages/FX/Logo.png" alt="">
         </div>
-    </section>
-  </div>
+      
+      <div class="caption">FX Showreel <span>Watch →</span></div>
+    </a>
+  
+    <a class="tile" href="/showreelPages/generalist/">
+      
+        <div class="poster">
+          <img src="/showreelPages/generalist/Logo.png" alt="">
+        </div>
+      
+      <div class="caption">Generalist Showreel <span>Watch →</span></div>
+    </a>
+  
+    <a class="tile" href="/projects/hangarFire/hangarFire.html">
+      
+        <div class="poster">
+          <img src="/projects/hangarFire/logo.png" alt="">
+        </div>
+      
+      <div class="caption">Hangar Fire <span>Breakdown</span></div>
+    </a>
+  
+</div>
 
+  </section>
+  <section class="notes">
+  <div class="heading">
+    <h2>FX Notes</h2>
+    <input type="search" aria-label="Search FX notes" placeholder="Search notes…  /" hidden>
+  </div>
+  
+    
+    
+      <a class="note" href="/projects/hangarFire/hangarFire.html#CustomVectorFields">
+        <small>Hangar Fire / 01</small>
+        <div><h3>Custom vector fields in Houdini</h3><p>Build swirling velocity fields from curves and add wind that gets stronger with height.</p></div><span>→</span>
+      </a>
+    
+      <a class="note" href="/projects/hangarFire/hangarFire.html#LargeScalePyro">
+        <small>Hangar Fire / 02</small>
+        <div><h3>Large-scale pyro simulations</h3><p>Manage voxel counts, memory limits and camera frustum culling with VDB Clip.</p></div><span>→</span>
+      </a>
+    
+      <a class="note" href="/projects/hangarFire/hangarFire.html#RenderThePyro">
+        <small>Hangar Fire / 03</small>
+        <div><h3>Rendering fire and smoke</h3><p>Compare direct volume lighting, animated image planes and point lights.</p></div><span>→</span>
+      </a>
+    
+  
+  <p role="status" hidden>No matching notes. Try “wind” or “lighting”.</p>
+</section>
+
+</div>
+</main>
+<footer class="wrap bar"><small>© 2026 Xavier Barker</small><a href="mailto:barkerxavi@gmail.com">Get in touch →</a></footer>
 </body>
 </html>

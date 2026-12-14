@@ -1,0 +1,16 @@
+<section class="notes">
+  <div class="heading">
+    {{ if eq .Title "FX Notes" }}<h2>Browse topics</h2>{{ else }}<h2>FX Notes</h2>{{ end }}
+    <input type="search" aria-label="Search FX notes" placeholder="Search notes…  /" hidden>
+  </div>
+  {{ range where site.RegularPages "Params.chapters" "ne" nil }}
+    {{ $project := . }}
+    {{ range $i, $entry := .Params.chapters }}
+      <a class="note" href="{{ $project.RelPermalink }}#{{ .id }}">
+        <small>{{ $project.Title }} / {{ printf "%02d" (add 1 $i) }}</small>
+        <div><h3>{{ .title }}</h3><p>{{ .summary }}</p></div><span>→</span>
+      </a>
+    {{ end }}
+  {{ end }}
+  <p role="status" hidden>No matching notes. Try “wind” or “lighting”.</p>
+</section>

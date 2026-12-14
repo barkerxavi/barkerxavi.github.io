@@ -1,41 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Showreels</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Showreels |  Xavier Barker</title>
+  <script>
+    try {
+      if (localStorage.getItem('xav-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/site.js"></script>
 </head>
-<body>
-
-  <header>
-    <h1>Showreels</h1>
-    <p>My main showreel and specific reels</p>
-  </header>
-</body>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="showreels.html">Showreels</a>
-    <a href="projects.html">Projects</a>
-    <a href="blog.html">Blog</a>
-    <a href="contact.html">Contact</a>
+<body id="top">
+<header><div class="wrap bar">
+  <a class="brand" href="/">Xav VFX</a>
+  <nav aria-label="Primary">
+    <a href="/" >Home</a>
+    <a href="/showreels.html" aria-current="page">Showreels</a><a href="/projects.html" >Projects</a><a href="/blog.html" >FX Notes</a><a href="/contact.html" >Contact</a>
   </nav>
- <div class="main-content">
-    <section class="recent-links">
-      <h2>Showreels</h2>
-        <div class="grid_x2">
-            <div class="card_x2">
-                <a href="showreelPages/FX/index.html" class="cardLink">
-                    <img src="showreelPages/FX/Logo.png" alt="FX Showreel">
-                    <h3>FX</h3>
-                </a>
-            </div>   
-            <div class="card_x2">
-                <a href="showreelPages/generalist/index.html" class="cardLink"> 
-                    <img src="showreelPages/generalist/Logo.png" alt="Generalist Showreel">
-                    <h3>Generalist</h3>
-                </a>
-            </div>
+  <button id="theme" type="button" role="switch" aria-label="Dark mode" aria-checked="true" hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+      <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+    </svg>
+  </button>
+</div></header>
+<main>
+<div class="wrap inner">
+  
+  <h1>Showreels</h1>
+  <p>My main showreel and specific reels</p>
+  
+    <div class="grid reels">
+  
+  
+    <a class="tile" href="/showreelPages/FX/">
+      
+        <div class="poster">
+          <img src="/showreelPages/FX/Logo.png" alt="">
         </div>
-    </section>
-  </div>
+      
+      <div class="caption">FX Showreel <span>Watch →</span></div>
+    </a>
+  
+    <a class="tile" href="/showreelPages/generalist/">
+      
+        <div class="poster">
+          <img src="/showreelPages/generalist/Logo.png" alt="">
+        </div>
+      
+      <div class="caption">Generalist Showreel <span>Watch →</span></div>
+    </a>
+  
+</div>
+
+  
+  
+  
+    
+  
+  
+</div>
+</main>
+<footer class="wrap bar"><small>© 2026 Xavier Barker</small><a href="mailto:barkerxavi@gmail.com">Get in touch →</a></footer>
+</body>
+</html>
